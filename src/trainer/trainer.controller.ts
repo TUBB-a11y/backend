@@ -8,29 +8,29 @@ import {
   Param,
   UseGuards,
 } from '@nestjs/common';
+import { AuthGuard } from '@nestjs/passport';
 import { TrainerService } from './trainer.service';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
 @Controller('trainers')
 export class TrainerController {
   constructor(private readonly trainerService: TrainerService) {}
 
-  // Get all trainers (protected)
-  @UseGuards(JwtAuthGuard)
+  // GET /trainers - Get all trainers
+  @UseGuards(AuthGuard('jwt'))
   @Get()
   async getAll() {
     return this.trainerService.getAll();
   }
 
-  // Get single trainer by id (protected)
-  @UseGuards(JwtAuthGuard)
+  // GET /trainers/:id - Get single trainer by ID
+  @UseGuards(AuthGuard('jwt'))
   @Get(':id')
   async getOne(@Param('id') id: string) {
     return this.trainerService.findById(+id);
   }
 
-  // Create trainer (protected)
-  @UseGuards(JwtAuthGuard)
+  // POST /trainers - Register a new trainer
+  @UseGuards(AuthGuard('jwt'))
   @Post()
   async create(
     @Body()
@@ -46,15 +46,26 @@ export class TrainerController {
     return this.trainerService.createTrainer(body);
   }
 
-  // Update trainer (protected)
-  @UseGuards(JwtAuthGuard)
+  // PUT /trainers/:id - Update an existing trainer
+  @UseGuards(AuthGuard('jwt'))
   @Put(':id')
-  async update(@Param('id') id: string, @Body() body: any) {
+  async update(
+    @Param('id') id: string,
+    @Body()
+    body: Partial<{
+      trainer_ID: number;
+      trainer_name: string;
+      contact_num: string;
+      trainer_type: string;
+      Start_Date: string;
+      End_Date: string;
+    }>,
+  ) {
     return this.trainerService.updateTrainer(+id, body);
   }
 
-  // Delete trainer (protected)
-  @UseGuards(JwtAuthGuard)
+  // DELETE /trainers/:id - Remove a trainer
+  @UseGuards(AuthGuard('jwt'))
   @Delete(':id')
   async remove(@Param('id') id: string) {
     return this.trainerService.deleteTrainer(+id);
