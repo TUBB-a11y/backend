@@ -1,4 +1,13 @@
-import { Controller, Get, Post, Put, Delete, Body, Param, UseGuards, Request } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Put,
+  Delete,
+  Body,
+  Param,
+  UseGuards,
+} from '@nestjs/common';
 import { TrainerService } from './trainer.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
@@ -20,7 +29,8 @@ export class TrainerController {
     return this.trainerService.findById(+id);
   }
 
-  // Create trainer (open - for demo)
+  // Create trainer (protected)
+  @UseGuards(JwtAuthGuard)
   @Post()
   async create(
     @Body()
@@ -29,8 +39,8 @@ export class TrainerController {
       trainer_name: string;
       contact_num: string;
       trainer_type: string;
-      Start_Date: string; // or Date
-      End_Date: string;   // or Date
+      Start_Date: string;
+      End_Date: string;
     },
   ) {
     return this.trainerService.createTrainer(body);
