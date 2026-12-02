@@ -13,7 +13,7 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
 @Controller('trainers')
 export class TrainerController {
-  constructor(private trainerService: TrainerService) {}
+  constructor(private readonly trainerService: TrainerService) {}
 
   // Get all trainers (protected)
   @UseGuards(JwtAuthGuard)
